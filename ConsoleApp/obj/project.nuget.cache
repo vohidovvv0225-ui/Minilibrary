@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "oQrrwee38xc=",
+  "success": true,
+  "projectFilePath": "/Users/macbook/Desktop/booklibrary/ConsoleApp/ConsoleApp.csproj",
+  "expectedPackageFiles": [
+    "/Users/macbook/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/11.0.0/microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+    "/Users/macbook/.nuget/packages/microsoft.extensions.logging.abstractions/11.0.0/microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
+    "/Users/macbook/.nuget/packages/npgsql/11.0.0/npgsql.11.0.0.nupkg.sha512",
+    "/Users/macbook/.nuget/packages/system.diagnostics.diagnosticsource/11.0.0/system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
