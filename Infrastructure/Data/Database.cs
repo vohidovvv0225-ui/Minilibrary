@@ -5,7 +5,7 @@ namespace Infrastructure.Data;
 {
     private string connectionstring="Host=localhost; Port=5434; Database=booklibrary; Username=postgres; Password=0000";
 
-    public NpgsqlConnection GetConnection()
+    public NpgsqlConnection Connection()
     {
         return new NpgsqlConnection(connectionstring);
     }

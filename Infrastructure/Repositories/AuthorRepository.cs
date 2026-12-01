@@ -1,50 +1,58 @@
+
 using Dapper;
-using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
 
 namespace Infrastructure.Repositories;
 
-public class AuthorRepository : IAuthorRepository
+public class AuthorRepository
 {
-    public void Add(Author author)
+    private Database database = new Database();
+
+    public async Task Add(Author author)
     {
-        using var con = Database.Connection();
-        con.Open();
-        var s = "insert into authors (Name,Country) values (@Name,@Country)";
-        con.Execute(s,author);
+        using var con = database.Connection();
+
+        string s = "INSERT INTO authors (name, country) VALUES (@Name, @Country)";
+
+        await con.ExecuteAsync(s, author);
     }
 
-    public void Delete(int id)
+    public async Task Delete(int id)
     {
-        using var con = Database.Connection();
-        con.Open();
-        var s = "Delete from Authors where Id=@id";
-        con.Execute(s,new {id});
+        using var con = database.Connection();
+
+        string s = "DELETE FROM authors WHERE id = @id";
+
+        await con.ExecuteAsync(s, new { id });
     }
 
-    public List<Author> GetAll()
+    public async Task<List<Author>> GetAll()
     {
-        using var conn = Database.Connection();
-        conn.Open();
-        var s="select * from Authors";
-        return conn.Query<Author>(s).ToList();
+        using var conn = database.Connection();
+
+        string s = "SELECT * FROM authors";
+
+        var authors = await conn.QueryAsync<Author>(s);
+
+        return authors.ToList();
     }
 
-    public Author? GetById(int id)
+    public async Task<Author?> GetById(int id)
     {
-        using var conn = Database.Connection();
-        conn.Open();
-        var s = "select * from authors where Id=@id";
-        return conn.QueryFirstOrDefault<Author>(s, new{id});
+        using var conn = database.Connection();
+
+        string s = "SELECT * FROM authors WHERE id = @id";
+
+        return await conn.QueryFirstOrDefaultAsync<Author>(s, new { id });
     }
 
-    public void Update(Author author)
+    public async Task Update(Author author)
     {
-        using var con = Database.Connection();
-        con.Open();
-        var s= "UPDATE Authors SET name = @Name, country = @Country WHERE Id = @id";
-        con.Execute(s,author);
-    }
+        using var con = database.Connection();
 
+        string s = "UPDATE authors SET name = @Name, country = @Country WHERE id = @Id";
+
+        await con.ExecuteAsync(s, author);
+    }
 }
