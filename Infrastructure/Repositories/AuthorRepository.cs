@@ -1,58 +1,47 @@
-
 using Dapper;
+using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
 
 namespace Infrastructure.Repositories;
 
-public class AuthorRepository
+public class AuthorRepository(ApplicationDbContext applicationDbContext): IAuthorRepository
 {
-    private Database database = new Database();
-
-    public async Task Add(Author author)
+    private readonly ApplicationDbContext _context = applicationDbContext;
+    
+    public async Task AddAuthorAsync(Author author)
     {
-        using var con = database.Connection();
-
-        string s = "INSERT INTO authors (name, country) VALUES (@Name, @Country)";
-
-        await con.ExecuteAsync(s, author);
+        using var connection = _context.Connection();
+        connection.Open();
+        var sqlQuery = "insert into authors(name, country) values(@name, @country)";
+        await connection.ExecuteAsync(sqlQuery, author);
     }
 
-    public async Task Delete(int id)
+    public async Task DeleteAuthorAsync(int id)
     {
-        using var con = database.Connection();
-
-        string s = "DELETE FROM authors WHERE id = @id";
-
-        await con.ExecuteAsync(s, new { id });
+        using var connection = _context.Connection();
+        connection.Open();
+        var sqlQuery = "delete from authors where id=@id";
+        await connection.ExecuteAsync(sqlQuery, new {id});
     }
 
-    public async Task<List<Author>> GetAll()
+    public async Task<Author> GetAuthorAsync(int id)
     {
-        using var conn = database.Connection();
+        using var connection = _context.Connection();
+        connection.Open();
+        var sqlQuery = "select * from authors where id=@id";
+        var author = await connection.QueryFirstOrDefaultAsync<Author>(sqlQuery, new {id});
+        if(author != null) return author;
+        else return new();
+    }
 
-        string s = "SELECT * FROM authors";
-
-        var authors = await conn.QueryAsync<Author>(s);
-
+    public async Task<List<Author>> GetAuthorsAsync()
+    {
+        using var connection = _context.Connection();
+        connection.Open();
+        var sqlQuery = "select * from authors";
+        var authors = await connection.QueryAsync<Author>(sqlQuery);
         return authors.ToList();
     }
 
-    public async Task<Author?> GetById(int id)
-    {
-        using var conn = database.Connection();
-
-        string s = "SELECT * FROM authors WHERE id = @id";
-
-        return await conn.QueryFirstOrDefaultAsync<Author>(s, new { id });
-    }
-
-    public async Task Update(Author author)
-    {
-        using var con = database.Connection();
-
-        string s = "UPDATE authors SET name = @Name, country = @Country WHERE id = @Id";
-
-        await con.ExecuteAsync(s, author);
-    }
 }
